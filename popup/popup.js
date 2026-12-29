@@ -82,33 +82,41 @@ function displayGames() {
   if (!gamelist) return;
 
   // Очищаем контейнер
-  gamelist.innerHTML = '';
+  gamelist.textContent = '';
 
   if (games.length === 0) {
-    gamelist.innerHTML = '<p>Игры не найдены</p>';
+    const empty = document.createElement('p');
+    empty.textContent = 'Игры не найдены';
+    gamelist.appendChild(empty);
     return;
   }
 
   // Добавляем каждую игру
   games.forEach((game, index) => {
     sum += parseInt(game.price.replaceAll(' ', '').slice(0, -4));
-    gamelist.innerHTML += `
-      <div class="game" data-index="${index}">
-        <label>
-          <h1 class="game-id">${game.id}: ${game.name}  ${game.price}</h1>
-        </label>
-      </div>
-    `;
+    const item = document.createElement('div');
+    item.className = 'game';
+    item.dataset.index = String(index);
+    const label = document.createElement('label');
+    const heading = document.createElement('h1');
+    heading.className = 'game-id';
+    heading.textContent = `${game.id}: ${game.name}  ${game.price}`;
+    label.appendChild(heading);
+    item.appendChild(label);
+    gamelist.appendChild(item);
     last = index;
   });
   last++;
-  gamelist.innerHTML += `
-      <div class="game" data-index="${last}">
-        <label>
-          <h1 class="game-id">Итого: ${sum}₸</h1>
-        </label>
-      </div>
-    `;
+  const totalItem = document.createElement('div');
+  totalItem.className = 'game';
+  totalItem.dataset.index = String(last);
+  const totalLabel = document.createElement('label');
+  const totalHeading = document.createElement('h1');
+  totalHeading.className = 'game-id';
+  totalHeading.textContent = `Итого: ${sum}₸`;
+  totalLabel.appendChild(totalHeading);
+  totalItem.appendChild(totalLabel);
+  gamelist.appendChild(totalItem);
   games.forEach((game) => {
     bufer += `${game.id}: ${game.name}  ${game.price}\n`;
   });
